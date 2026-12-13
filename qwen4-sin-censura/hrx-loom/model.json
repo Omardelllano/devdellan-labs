@@ -1,0 +1,877 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ROCm/hrx-system/main/loom/py/loom/model/model-card.v1.schema.json",
+  "schema_version": 1,
+  "model": {
+    "id": "loom-fun-Qwen4-35B-A3B-UD-Q4_K_XL-abliterated-loom",
+    "name": "Qwen4-35B-A3B",
+    "description": "Quantized 40-layer text and image-conditioned model (30 GDN + 10 QSA, 256 experts top-8 + shared, PLE, MTP) built on unsloth/Qwen4-35B-A3B-GGUF.",
+    "origin": {
+      "kind": "hf",
+      "repository": "Qwen/Qwen4-35B-A3B",
+      "revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb"
+    },
+    "license": "Apache-2.0"
+  },
+  "origins": {
+    "quantized": {
+      "kind": "hf",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "400b9113d44de8dfb8541a690aebbeaf8f597d3b"
+    },
+    "dflash2": {
+      "kind": "hf",
+      "repository": "loom-fun/Qwen4-35B-A3B-dflash2-GGUF",
+      "revision": "fa5e3c75a6f798427e28345ae7716dc4c0af20f9"
+    },
+    "document": {
+      "kind": "url",
+      "url": "https://huggingface.co/loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom/resolve/2df96b9d51774416f3469da37713ee5880fdf18b/"
+    }
+  },
+  "programs": {
+    "vision-source": {
+      "directory": "program",
+      "inputs": [
+        {
+          "data": [
+            {
+              "path": "program/weights.loom",
+              "origin": "@document/program/weights.loom"
+            }
+          ],
+          "path": "program/ple_prepare.loom",
+          "origin": "@document/program/ple_prepare.loom"
+        },
+        {
+          "data": [
+            {
+              "path": "program/weights.loom",
+              "origin": "@document/program/weights.loom"
+            },
+            {
+              "path": "program/dflash_weights.loom",
+              "origin": "@document/program/dflash_weights.loom"
+            },
+            {
+              "path": "program/dflash_sketch_weights.loom",
+              "origin": "@document/program/dflash_sketch_weights.loom"
+            },
+            {
+              "path": "program/mtp_compact_head_weights.loom",
+              "origin": "@document/program/mtp_compact_head_weights.loom"
+            },
+            {
+              "path": "llm_config.json",
+              "origin": "@document/llm_config.json"
+            }
+          ],
+          "path": "program/prepare.loom",
+          "origin": "@document/program/prepare.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/chat.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/chat.loom"
+        },
+        {
+          "path": "program/identity.loom",
+          "origin": "@document/program/identity.loom"
+        },
+        {
+          "data": [
+            {
+              "path": "program/weights.loom",
+              "origin": "@document/program/weights.loom"
+            }
+          ],
+          "path": "program/vision_prepare.loom",
+          "origin": "@document/program/vision_prepare.loom"
+        },
+        {
+          "path": "program/vision_control.loom",
+          "origin": "@document/program/vision_control.loom"
+        }
+      ],
+      "libraries": [
+        {
+          "path": "program/attention.loom",
+          "origin": "@document/program/attention.loom"
+        },
+        {
+          "path": "program/dflash_warm.loom",
+          "origin": "@document/program/dflash_warm.loom"
+        },
+        {
+          "path": "program/hybrid_warm.loom",
+          "origin": "@document/program/hybrid_warm.loom"
+        },
+        {
+          "path": "program/hybrid_router.loom",
+          "origin": "@document/program/hybrid_router.loom"
+        },
+        {
+          "path": "program/dflash_propose.loom",
+          "origin": "@document/program/dflash_propose.loom"
+        },
+        {
+          "path": "program/epoch.loom",
+          "origin": "@document/program/epoch.loom"
+        },
+        {
+          "path": "program/ffn.loom",
+          "origin": "@document/program/ffn.loom"
+        },
+        {
+          "path": "program/head.loom",
+          "origin": "@document/program/head.loom"
+        },
+        {
+          "path": "program/last_layer.loom",
+          "origin": "@document/program/last_layer.loom"
+        },
+        {
+          "path": "program/layer.loom",
+          "origin": "@document/program/layer.loom"
+        },
+        {
+          "path": "program/mtp.loom",
+          "origin": "@document/program/mtp.loom"
+        },
+        {
+          "path": "program/ple_epoch.loom",
+          "origin": "@document/program/ple_epoch.loom"
+        },
+        {
+          "path": "program/ple_residual.loom",
+          "origin": "@document/program/ple_residual.loom"
+        },
+        {
+          "path": "program/propose.loom",
+          "origin": "@document/program/propose.loom"
+        },
+        {
+          "path": "program/qsa_attention.loom",
+          "origin": "@document/program/qsa_attention.loom"
+        },
+        {
+          "path": "program/qsa_residual.loom",
+          "origin": "@document/program/qsa_residual.loom"
+        },
+        {
+          "path": "program/speculation.loom",
+          "origin": "@document/program/speculation.loom"
+        },
+        {
+          "path": "program/verify.loom",
+          "origin": "@document/program/verify.loom"
+        },
+        {
+          "path": "program/ple_control.loom",
+          "origin": "@document/program/ple_control.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/encode.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/encode.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/epoch.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/epoch.loom"
+        },
+        {
+          "data": [
+            {
+              "path": "program/shared/program/text/publication.h",
+              "origin": "@document/program/shared/program/text/publication.h"
+            }
+          ],
+          "format": "cxx",
+          "options": [
+            "cxx:'I=../../..'"
+          ],
+          "path": "program/shared/program/text/qwen3_8/publish.cxx",
+          "origin": "@document/program/shared/program/text/qwen3_8/publish.cxx"
+        },
+        {
+          "path": "program/vision_projector.loom",
+          "origin": "@document/program/vision_projector.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/vision_pixels.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/vision_pixels.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/vision_stages.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/vision_stages.loom"
+        },
+        {
+          "path": "program/ple_cache_layout.loom",
+          "origin": "@document/program/ple_cache_layout.loom"
+        },
+        {
+          "path": "program/shared/motif/sequence/qwen3_8/packet.loom",
+          "origin": "@document/program/shared/motif/sequence/qwen3_8/packet.loom"
+        },
+        {
+          "path": "program/shared/motif/sequence/qwen3_8/feedback.loom",
+          "origin": "@document/program/shared/motif/sequence/qwen3_8/feedback.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/epoch_target.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/epoch_target.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/speculation.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/speculation.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/storage.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/storage.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/chat_history.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/chat_history.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/chat_media.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/chat_media.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/vision_geometry.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/vision_geometry.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/vision_prepare.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/vision_prepare.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/vision_control.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/vision_control.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/workspace.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/workspace.loom"
+        },
+        {
+          "path": "program/config.loom",
+          "origin": "@document/program/config.loom"
+        },
+        {
+          "path": "program/shared/kernel/sequence/qwen3_8/accept.loom",
+          "origin": "@document/program/shared/kernel/sequence/qwen3_8/accept.loom"
+        },
+        {
+          "path": "program/shared/kernel/sequence/qwen3_8/mtp_proposal.loom",
+          "origin": "@document/program/shared/kernel/sequence/qwen3_8/mtp_proposal.loom"
+        },
+        {
+          "path": "program/dispatch/embedding.loom",
+          "origin": "@document/program/dispatch/embedding.loom"
+        },
+        {
+          "path": "program/dispatch/experts.loom",
+          "origin": "@document/program/dispatch/experts.loom"
+        },
+        {
+          "path": "program/dispatch/gdn.loom",
+          "origin": "@document/program/dispatch/gdn.loom"
+        },
+        {
+          "path": "program/dispatch/gdn_fusion.loom",
+          "origin": "@document/program/dispatch/gdn_fusion.loom"
+        },
+        {
+          "path": "program/dispatch/hyperconnection.loom",
+          "origin": "@document/program/dispatch/hyperconnection.loom"
+        },
+        {
+          "path": "program/dispatch/ple_consumer.loom",
+          "origin": "@document/program/dispatch/ple_consumer.loom"
+        },
+        {
+          "path": "program/dispatch/ple_hash.loom",
+          "origin": "@document/program/dispatch/ple_hash.loom"
+        },
+        {
+          "path": "program/dispatch/ple_lookup.loom",
+          "origin": "@document/program/dispatch/ple_lookup.loom"
+        },
+        {
+          "path": "program/dispatch/projection.loom",
+          "origin": "@document/program/dispatch/projection.loom"
+        },
+        {
+          "path": "program/dispatch/qsa_split_attention.loom",
+          "origin": "@document/program/dispatch/qsa_split_attention.loom"
+        },
+        {
+          "path": "program/dispatch/routing.loom",
+          "origin": "@document/program/dispatch/routing.loom"
+        },
+        {
+          "path": "program/dispatch/weights_prepare.loom",
+          "origin": "@document/program/dispatch/weights_prepare.loom"
+        },
+        {
+          "path": "program/dispatch/capture.loom",
+          "origin": "@document/program/dispatch/capture.loom"
+        },
+        {
+          "path": "program/kernel/dflash_selector.loom",
+          "origin": "@document/program/kernel/dflash_selector.loom"
+        },
+        {
+          "path": "program/kernel/dflash_sketch.loom",
+          "origin": "@document/program/kernel/dflash_sketch.loom"
+        },
+        {
+          "path": "program/kernel/dflash_ops.loom",
+          "origin": "@document/program/kernel/dflash_ops.loom"
+        },
+        {
+          "path": "program/kernel/dflash_wmma_le8.loom",
+          "origin": "@document/program/kernel/dflash_wmma_le8.loom"
+        },
+        {
+          "path": "program/kernel/dflash_attn_lds.loom",
+          "origin": "@document/program/kernel/dflash_attn_lds.loom"
+        },
+        {
+          "path": "program/kernel/draft_vocab.loom",
+          "origin": "@document/program/kernel/draft_vocab.loom"
+        },
+        {
+          "path": "program/kernel/head_q6_k.loom",
+          "origin": "@document/program/kernel/head_q6_k.loom"
+        },
+        {
+          "path": "program/kernel/mtp_compact_head.loom",
+          "origin": "@document/program/kernel/mtp_compact_head.loom"
+        },
+        {
+          "path": "program/kernel/embedding.loom",
+          "origin": "@document/program/kernel/embedding.loom"
+        },
+        {
+          "path": "program/kernel/experts.loom",
+          "origin": "@document/program/kernel/experts.loom"
+        },
+        {
+          "path": "program/kernel/qwen4_router_sk8.loom",
+          "origin": "@document/program/kernel/qwen4_router_sk8.loom"
+        },
+        {
+          "path": "program/kernel/qwen4_shared_bf16_exact.loom",
+          "origin": "@document/program/kernel/qwen4_shared_bf16_exact.loom"
+        },
+        {
+          "path": "program/kernel/qwen4_moe_prefill.loom",
+          "origin": "@document/program/kernel/qwen4_moe_prefill.loom"
+        },
+        {
+          "path": "program/kernel/qwen4_moe_gate_0ulp.loom",
+          "origin": "@document/program/kernel/qwen4_moe_gate_0ulp.loom"
+        },
+        {
+          "path": "program/kernel/qwen4_moe_down_0ulp.loom",
+          "origin": "@document/program/kernel/qwen4_moe_down_0ulp.loom"
+        },
+        {
+          "path": "program/kernel/qwen4_moe_s4_0ulp.loom",
+          "origin": "@document/program/kernel/qwen4_moe_s4_0ulp.loom"
+        },
+        {
+          "path": "program/kernel/qwen4_moe_decode_coal.loom",
+          "origin": "@document/program/kernel/qwen4_moe_decode_coal.loom"
+        },
+        {
+          "path": "program/kernel/f32_projection.loom",
+          "origin": "@document/program/kernel/f32_projection.loom"
+        },
+        {
+          "path": "program/kernel/gdn.loom",
+          "origin": "@document/program/kernel/gdn.loom"
+        },
+        {
+          "path": "program/kernel/gdn_beta_alpha_q8.loom",
+          "origin": "@document/program/kernel/gdn_beta_alpha_q8.loom"
+        },
+        {
+          "path": "program/kernel/gdn_decode.loom",
+          "origin": "@document/program/kernel/gdn_decode.loom"
+        },
+        {
+          "path": "program/kernel/gdn_commit_fused.loom",
+          "origin": "@document/program/kernel/gdn_commit_fused.loom"
+        },
+        {
+          "path": "program/kernel/gdn_fusion.loom",
+          "origin": "@document/program/kernel/gdn_fusion.loom"
+        },
+        {
+          "path": "program/kernel/gdn_window.loom",
+          "origin": "@document/program/kernel/gdn_window.loom"
+        },
+        {
+          "path": "program/kernel/hyperconnection.loom",
+          "origin": "@document/program/kernel/hyperconnection.loom"
+        },
+        {
+          "path": "program/kernel/hyperconnection_matrix.loom",
+          "origin": "@document/program/kernel/hyperconnection_matrix.loom"
+        },
+        {
+          "path": "program/kernel/hyperconnection_s4.loom",
+          "origin": "@document/program/kernel/hyperconnection_s4.loom"
+        },
+        {
+          "path": "program/kernel/last_layer.loom",
+          "origin": "@document/program/kernel/last_layer.loom"
+        },
+        {
+          "path": "program/kernel/lookup.loom",
+          "origin": "@document/program/kernel/lookup.loom"
+        },
+        {
+          "path": "program/kernel/lookup_cohort.loom",
+          "origin": "@document/program/kernel/lookup_cohort.loom"
+        },
+        {
+          "path": "program/kernel/mtp.loom",
+          "origin": "@document/program/kernel/mtp.loom"
+        },
+        {
+          "path": "program/kernel/mtp_matrix.loom",
+          "origin": "@document/program/kernel/mtp_matrix.loom"
+        },
+        {
+          "path": "program/kernel/mtp_state.loom",
+          "origin": "@document/program/kernel/mtp_state.loom"
+        },
+        {
+          "path": "program/kernel/pages.loom",
+          "origin": "@document/program/kernel/pages.loom"
+        },
+        {
+          "path": "program/kernel/ple_consumer.loom",
+          "origin": "@document/program/kernel/ple_consumer.loom"
+        },
+        {
+          "path": "program/kernel/ple_hash.loom",
+          "origin": "@document/program/kernel/ple_hash.loom"
+        },
+        {
+          "path": "program/kernel/ple_lookup.loom",
+          "origin": "@document/program/kernel/ple_lookup.loom"
+        },
+        {
+          "path": "program/kernel/projection.loom",
+          "origin": "@document/program/kernel/projection.loom"
+        },
+        {
+          "path": "program/kernel/projection_qkv.loom",
+          "origin": "@document/program/kernel/projection_qkv.loom"
+        },
+        {
+          "path": "program/kernel/q8.loom",
+          "origin": "@document/program/kernel/q8.loom"
+        },
+        {
+          "path": "program/kernel/q8_matrix.loom",
+          "origin": "@document/program/kernel/q8_matrix.loom"
+        },
+        {
+          "path": "program/kernel/q8_matrix_pfmoe.loom",
+          "origin": "@document/program/kernel/q8_matrix_pfmoe.loom"
+        },
+        {
+          "path": "program/kernel/q8_projection.loom",
+          "origin": "@document/program/kernel/q8_projection.loom"
+        },
+        {
+          "path": "program/kernel/q8_decode_sk8.loom",
+          "origin": "@document/program/kernel/q8_decode_sk8.loom"
+        },
+        {
+          "path": "program/kernel/qsa_attention.loom",
+          "origin": "@document/program/kernel/qsa_attention.loom"
+        },
+        {
+          "path": "program/kernel/qsa_indexer.loom",
+          "origin": "@document/program/kernel/qsa_indexer.loom"
+        },
+        {
+          "path": "program/kernel/qsa_rotary.loom",
+          "origin": "@document/program/kernel/qsa_rotary.loom"
+        },
+        {
+          "path": "program/kernel/qsa_score_tiled.loom",
+          "origin": "@document/program/kernel/qsa_score_tiled.loom"
+        },
+        {
+          "path": "program/kernel/qsa_score_fused.loom",
+          "origin": "@document/program/kernel/qsa_score_fused.loom"
+        },
+        {
+          "path": "program/kernel/qsa_fused_qkv.loom",
+          "origin": "@document/program/kernel/qsa_fused_qkv.loom"
+        },
+        {
+          "path": "program/kernel/qsa_selection.loom",
+          "origin": "@document/program/kernel/qsa_selection.loom"
+        },
+        {
+          "path": "program/kernel/qsa_select_decode.loom",
+          "origin": "@document/program/kernel/qsa_select_decode.loom"
+        },
+        {
+          "path": "program/kernel/qsa_split_attention.loom",
+          "origin": "@document/program/kernel/qsa_split_attention.loom"
+        },
+        {
+          "path": "program/kernel/qsa_attention_decode.loom",
+          "origin": "@document/program/kernel/qsa_attention_decode.loom"
+        },
+        {
+          "path": "program/kernel/qsa_wmma_packed.loom",
+          "origin": "@document/program/kernel/qsa_wmma_packed.loom"
+        },
+        {
+          "path": "program/kernel/quantized.loom",
+          "origin": "@document/program/kernel/quantized.loom"
+        },
+        {
+          "path": "program/kernel/routing.loom",
+          "origin": "@document/program/kernel/routing.loom"
+        },
+        {
+          "path": "program/kernel/routing_matrix.loom",
+          "origin": "@document/program/kernel/routing_matrix.loom"
+        },
+        {
+          "path": "program/kernel/speculation.loom",
+          "origin": "@document/program/kernel/speculation.loom"
+        },
+        {
+          "path": "program/kernel/weights_prepare.loom",
+          "origin": "@document/program/kernel/weights_prepare.loom"
+        },
+        {
+          "path": "program/kernel/work.loom",
+          "origin": "@document/program/kernel/work.loom"
+        },
+        {
+          "path": "program/kernel/ple_cache.loom",
+          "origin": "@document/program/kernel/ple_cache.loom"
+        },
+        {
+          "path": "program/kernel/ple_cache_lookup.loom",
+          "origin": "@document/program/kernel/ple_cache_lookup.loom"
+        },
+        {
+          "path": "program/shared/motif/format/ggml/iq4_nl.loom",
+          "origin": "@document/program/shared/motif/format/ggml/iq4_nl.loom"
+        },
+        {
+          "path": "program/shared/motif/format/ggml/q4_k.loom",
+          "origin": "@document/program/shared/motif/format/ggml/q4_k.loom"
+        },
+        {
+          "path": "program/shared/motif/format/ggml/q5_k.loom",
+          "origin": "@document/program/shared/motif/format/ggml/q5_k.loom"
+        },
+        {
+          "path": "program/shared/motif/format/ggml/q6_k.loom",
+          "origin": "@document/program/shared/motif/format/ggml/q6_k.loom"
+        },
+        {
+          "path": "program/shared/motif/format/ggml/q8_0.loom",
+          "origin": "@document/program/shared/motif/format/ggml/q8_0.loom"
+        },
+        {
+          "path": "program/shared/motif/sequence/qwen3_8/continuation.loom",
+          "origin": "@document/program/shared/motif/sequence/qwen3_8/continuation.loom"
+        },
+        {
+          "path": "program/shared/motif/sequence/qwen3_8/input.loom",
+          "origin": "@document/program/shared/motif/sequence/qwen3_8/input.loom"
+        },
+        {
+          "path": "program/shared/motif/sequence/qwen3_8/span.loom",
+          "origin": "@document/program/shared/motif/sequence/qwen3_8/span.loom"
+        },
+        {
+          "path": "program/shared/motif/tensor/random.loom",
+          "origin": "@document/program/shared/motif/tensor/random.loom"
+        },
+        {
+          "path": "program/shared/motif/tensor/sampling.loom",
+          "origin": "@document/program/shared/motif/tensor/sampling.loom"
+        },
+        {
+          "path": "program/shared/program/text/qwen3_8/media.loom",
+          "origin": "@document/program/shared/program/text/qwen3_8/media.loom"
+        },
+        {
+          "path": "program/shared/motif/linear/ggml/q8_0_bf16_matrix.loom",
+          "origin": "@document/program/shared/motif/linear/ggml/q8_0_bf16_matrix.loom"
+        },
+        {
+          "path": "program/shared/motif/sequence/qwen3_8/draft_vocabulary.loom",
+          "origin": "@document/program/shared/motif/sequence/qwen3_8/draft_vocabulary.loom"
+        },
+        {
+          "path": "program/shared/motif/tensor/gated_delta.loom",
+          "origin": "@document/program/shared/motif/tensor/gated_delta.loom"
+        },
+        {
+          "path": "program/shared/motif/tensor/matrix_publication.loom",
+          "origin": "@document/program/shared/motif/tensor/matrix_publication.loom"
+        },
+        {
+          "path": "program/shared/motif/cache/cohort.loom",
+          "origin": "@document/program/shared/motif/cache/cohort.loom"
+        },
+        {
+          "path": "program/dispatch/vision.loom",
+          "origin": "@document/program/dispatch/vision.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/attention.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/attention.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/ffn.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/ffn.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/key_value.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/key_value.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/merger.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/merger.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/normalization.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/normalization.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/patch.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/patch.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/resize.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/resize.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/panels.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/panels.loom"
+        },
+        {
+          "path": "program/shared/motif/vision/qwen3_8/precision.loom",
+          "origin": "@document/program/shared/motif/vision/qwen3_8/precision.loom"
+        }
+      ]
+    }
+  },
+  "services": {
+    "vision-chat": {
+      "kind": "text",
+      "version": 2,
+      "options": [
+        "sampling",
+        "minimum_probability",
+        "drafter",
+        "drafter_long_context"
+      ],
+      "interface": {
+        "input": [
+          "text messages",
+          "tool definitions",
+          "tool results"
+        ],
+        "output": [
+          "content",
+          "reasoning_content",
+          "tool calls"
+        ],
+        "architecture": {
+          "layers": 40,
+          "recurrent_layers": 30,
+          "sparse_attention_layers": 10,
+          "experts": 256,
+          "selected_experts": 8,
+          "shared_experts": 1
+        },
+        "parameter_shards": {
+          "scope": "model",
+          "order": "Trunk metadata + model weights shard (00001-of-00002), followed by PLE table shard (00002-of-00002)."
+        },
+        "drafting": "The target verifies up to fifteen history candidates or up to seven recursive Q8_0 neural predictions. Confidence and the live cohort bound neural work."
+      },
+      "constraints": {
+        "targets": [
+          "AMDGPU RDNA"
+        ],
+        "draft_depth": {
+          "minimum": 0,
+          "maximum": 15
+        },
+        "mtp": "Positive draft depths require parameters.draft. Depth zero selects target-only execution.",
+        "continuation_epochs": [
+          1,
+          2
+        ],
+        "context_capacity": {
+          "multiple_of": 64
+        },
+        "prefill_capacity": {
+          "maximum": 32768
+        },
+        "state_storage": {
+          "kv_bytes_per_pooled_token": 21120,
+          "recurrent_endpoint_bytes": 64544768,
+          "mtp_carry_bytes_per_retained_owner": 39936,
+          "mtp_cache_bytes_per_pooled_token": 2116,
+          "mtp_tail_bytes_per_execution_row": 1024
+        }
+      },
+      "components": {
+        "image": {
+          "version": 1,
+          "interface": {
+            "input": "RGB or RGBA images interleaved with text",
+            "output": "Language-model feature rows",
+            "activation": "On demand; feature lifetime is independent of projector weight residency."
+          },
+          "constraints": {
+            "targets": [
+              "AMDGPU RDNA"
+            ],
+            "images_per_conversation": 4,
+            "maximum_width": 4096,
+            "maximum_height": 4096,
+            "maximum_compressed_bytes": 67108864,
+            "maximum_aspect_ratio": 200,
+            "processing_alignment": 32,
+            "max_image_tokens": {
+              "minimum": 128,
+              "maximum": 16384,
+              "default": 1024
+            },
+            "context": "Image tokens and text must fit the text-service context capacity."
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "ud-q4-k-xl-vision-mtp": {
+      "description": "Two ordered UD-Q4_K_XL text+PLE shards plus Unsloth Q8_0 MTP (blk.40) and RadixArk Q8_0 DFlash2 (Apache-2.0) hybrid dual drafters and BF16 mmproj.",
+      "services": {
+        "vision-chat": {
+          "programs": [
+            "vision-source"
+          ],
+          "parameters": {
+            "model": {
+              "files": [
+                {
+                  "path": "parameter/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+                  "origin": "@quantized/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+                  "format": "gguf"
+                },
+                {
+                  "path": "parameter/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+                  "origin": "@quantized/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+                  "format": "gguf"
+                }
+              ]
+            },
+            "draft": {
+              "files": [
+                {
+                  "path": "parameter/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+                  "origin": "@quantized/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+                  "format": "gguf"
+                }
+              ]
+            },
+            "vision": {
+              "files": [
+                {
+                  "path": "parameter/mmproj-BF16.gguf",
+                  "origin": "@quantized/mmproj-BF16.gguf",
+                  "format": "gguf"
+                }
+              ]
+            },
+            "dflash2": {
+              "files": [
+                {
+                  "path": "parameter/Qwen4-35B-A3B-DFlash2-Q8_0.gguf",
+                  "origin": "@dflash2/Qwen4-35B-A3B-DFlash2-Q8_0.gguf",
+                  "format": "gguf"
+                }
+              ]
+            }
+          },
+          "tokenizers": {
+            "text": {
+              "path": "tokenizer.json",
+              "format": "huggingface-json",
+              "origin": "@document/tokenizer.json"
+            }
+          },
+          "config": {
+            "flash_next.image_inputs": true,
+            "flash_next.dflash_enabled": 2,
+            "flash_next.hybrid_cost_router": 1,
+            "flash_next.drafter_long_context": 8192
+          }
+        }
+      }
+    }
+  },
+  "presets": {
+    "vision-mtp-128k": {
+      "service": "vision-chat",
+      "variant": "ud-q4-k-xl-vision-mtp",
+      "programs": "vision-source",
+      "options": {
+        "sampling": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20
+        },
+        "minimum_probability": 0.85,
+        "drafter": "auto",
+        "drafter_long_context": 8192
+      },
+      "execution": {
+        "rows": 4,
+        "context_capacity": 131072,
+        "prefill_capacity": 16384,
+        "draft_depth": 7,
+        "continuation_epochs": 2,
+        "checkpoint_capacity": 4,
+        "max_tokens": 65536,
+        "pending_requests": 64
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 2+2?"
+          }
+        ],
+        "enable_thinking": false,
+        "temperature": 0,
+        "max_tokens": 64
+      },
+      "memory": {
+        "weights_bytes": 28048913056,
+        "workload": "prefill_capacity=16384 (16k prefix-cache checkpoint granularity); hybrid dual-drafter (MTP + DFlash2, +1.18 GiB fixed vs MTP-only); measured halo3 (text, after pf8k): elastic 34.19 GiB, fixed-pool 47.99 GiB; fits 64/96/128 GB Strix Halo (Linux); exceeds 48 GB Windows VGM headroom with fixed pool (use vision-mtp-32k on 48 GB Windows VGM); 10.7 GiB per_layer_token_embd shard-2 streamed on demand"
+      }
+    }
+  }
+}
