@@ -1,0 +1,18 @@
+# Secretos y entorno
+.env
+.env.*
+*.secret.json
+
+# Modelos y salidas pesadas
+*.gguf
+*.bin
+*.safetensors
+salida*.json
+
+# Python / Node / OS
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
